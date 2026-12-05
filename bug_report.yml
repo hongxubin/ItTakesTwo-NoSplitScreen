@@ -1,0 +1,68 @@
+name: Bug report
+description: Something does not work (screen still split, game crashes, toggle does not react...)
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing! Please fill in as much as you can — it makes fixing much faster.
+  - type: input
+    id: game-version
+    attributes:
+      label: Game version / store
+      description: Steam? Which patch/month?
+      placeholder: Steam, December 2026
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Which mode were you playing?
+      options:
+        - Online co-op (two PCs)
+        - Local couch co-op (same PC)
+        - Offline single
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Describe the screen, the toggle and any error dialog.
+      placeholder: |
+        e.g. Entered the level, screen is still split in two halves.
+        Pressing F8 shows nothing on screen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1. Ran install.ps1
+        2. Launched from Steam
+        3. Joined online session
+        4. ...
+  - type: input
+    id: game-path
+    attributes:
+      label: Game install path
+      placeholder: D:\SteamLibrary\steamapps\common\ItTakesTwo
+  - type: dropdown
+    id: toggle-input
+    attributes:
+      label: How do you toggle?
+      multiple: true
+      options:
+        - Middle mouse double-tap
+        - Gamepad R3 / RS double-tap
+        - F8 (Start-Hotkey.bat)
+        - Mouse side button
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots, whether the other player also installed it, mod manager used, etc.
